@@ -1,0 +1,5 @@
+# BADASS host image
+FROM alpine:3.25
+
+# Keep the container running in GNS3
+CMD ["sleep", "infinity"]

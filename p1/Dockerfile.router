@@ -1,0 +1,17 @@
+# BADASS router image
+FROM quay.io/frrouting/frr:10.7.1
+
+# Enable required routing protocols
+RUN sed -i \
+    -e 's/^bgpd=no/bgpd=yes/' \
+    -e 's/^ospfd=no/ospfd=yes/' \
+    -e 's/^isisd=no/isisd=yes/' \
+    /etc/frr/daemons
+
+# Add FRR configuration files
+COPY --chown=frr:frr frr/frr.conf /etc/frr/frr.conf
+COPY --chown=frr:frrvty frr/vtysh.conf /etc/frr/vtysh.conf
+
+# Set configuration permissions
+RUN chmod 640 /etc/frr/frr.conf && \
+    chmod 660 /etc/frr/vtysh.conf
